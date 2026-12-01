@@ -1,0 +1,47 @@
+$ g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror centering_mode.cpp test_centering_mode.cpp -o centering_mode_tests
+
+
+$ ./centering_mode_tests
+PASS: startup disabled and cancels existing automatic requests
+PASS: valid enable resets history and returns a new session token
+PASS: permitted correction forwarded exactly
+PASS: disable synchronously clears active and queued corrections
+PASS: disabled submit rejected even with ready data
+PASS: duplicate enable does not reset active control history
+PASS: duplicate disable remains safe
+PASS: old queued session cannot replay after re-enable
+PASS: reject enable: invalid calibration
+PASS: suspend active centering: invalid calibration
+PASS: reject enable: invalid sensors
+PASS: suspend active centering: invalid sensors
+PASS: reject enable: missing geometry
+PASS: suspend active centering: missing geometry
+PASS: reject enable: disallowed state
+PASS: suspend active centering: disallowed state
+PASS: reject enable: insufficient support
+PASS: suspend active centering: insufficient support
+PASS: reject enable: active fault
+PASS: suspend active centering: active fault
+PASS: reject enable: emergency stop
+PASS: suspend active centering: emergency stop
+PASS: reject enable: stale readiness
+PASS: suspend active centering: stale readiness
+PASS: reject enable: negative timestamp
+PASS: suspend active centering: negative timestamp
+PASS: reject enable: future timestamp
+PASS: suspend active centering: future timestamp
+PASS: submission rechecks readiness without waiting for tick
+PASS: invalid re-enable while active cancels unsafe existing correction
+PASS: exact freshness boundary accepted
+PASS: negative current time rejected
+PASS: emergency stop takes priority over other faults
+PASS: non-finite correction stops centering nan
+PASS: non-finite correction stops centering inf
+PASS: invalid age limit rejected 0
+PASS: invalid age limit rejected -1
+
+Invalid enables rejected: 10
+Readiness-loss cases stopping automatic centering: 10
+Post-disable command forwarding: 0 in tested sequence
+Disable cancellation: completed before disable() returned (fake gateway)
+37 passed, 0 failed
