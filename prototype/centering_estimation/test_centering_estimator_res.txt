@@ -1,0 +1,78 @@
+$ g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror centering_estimator.cpp test_centering_estimator.cpp -o centering_tests
+
+
+$ ./centering_tests
+PASS: hand-calculated equal 100 mm gaps yield centered 100 mm radius
+PASS: known circle R=60.000000 center=(0.000000,0.000000)
+PASS: known circle R=60.000000 center=(10.000000,0.000000)
+PASS: known circle R=60.000000 center=(-10.000000,0.000000)
+PASS: known circle R=60.000000 center=(0.000000,10.000000)
+PASS: known circle R=60.000000 center=(0.000000,-10.000000)
+PASS: known circle R=60.000000 center=(12.000000,16.000000)
+PASS: known circle R=60.000000 center=(-12.000000,16.000000)
+PASS: known circle R=60.000000 center=(12.000000,-16.000000)
+PASS: known circle R=60.000000 center=(-12.000000,-16.000000)
+PASS: known circle R=90.000000 center=(0.000000,0.000000)
+PASS: known circle R=90.000000 center=(10.000000,0.000000)
+PASS: known circle R=90.000000 center=(-10.000000,0.000000)
+PASS: known circle R=90.000000 center=(0.000000,10.000000)
+PASS: known circle R=90.000000 center=(0.000000,-10.000000)
+PASS: known circle R=90.000000 center=(12.000000,16.000000)
+PASS: known circle R=90.000000 center=(-12.000000,16.000000)
+PASS: known circle R=90.000000 center=(12.000000,-16.000000)
+PASS: known circle R=90.000000 center=(-12.000000,-16.000000)
+PASS: known circle R=120.000000 center=(0.000000,0.000000)
+PASS: known circle R=120.000000 center=(10.000000,0.000000)
+PASS: known circle R=120.000000 center=(-10.000000,0.000000)
+PASS: known circle R=120.000000 center=(0.000000,10.000000)
+PASS: known circle R=120.000000 center=(0.000000,-10.000000)
+PASS: known circle R=120.000000 center=(12.000000,16.000000)
+PASS: known circle R=120.000000 center=(-12.000000,16.000000)
+PASS: known circle R=120.000000 center=(12.000000,-16.000000)
+PASS: known circle R=120.000000 center=(-12.000000,-16.000000)
+PASS: inside deadband requests no motion
+PASS: outside deadband requests correction
+PASS: deadband boundary is inclusive for computed magnitude
+PASS: missing channel 0
+PASS: invalid quality channel 0
+PASS: uncalibrated channel 0
+PASS: missing channel 1
+PASS: invalid quality channel 1
+PASS: uncalibrated channel 1
+PASS: missing channel 2
+PASS: invalid quality channel 2
+PASS: uncalibrated channel 2
+PASS: NaN range
+PASS: infinite range
+PASS: negative gap
+PASS: gap exceeds mount radius
+PASS: negative timestamp
+PASS: future timestamp
+PASS: stale sample
+PASS: timestamp skew exceeds limit
+PASS: collapsed surface points
+PASS: negative evaluation time rejected
+PASS: maximum sample age accepted
+PASS: sample skew boundary accepted
+PASS: fitted radius outside allowed model rejected
+PASS: fitted offset outside allowed model rejected
+PASS: configured mount radius used
+PASS: reject zero mount radius
+PASS: reject non-finite mount radius
+PASS: reject negative deadband
+PASS: reject non-finite deadband
+PASS: reject invalid radius limits
+PASS: reject circle envelope reaching sensors
+PASS: reject nonpositive offset bound
+PASS: reject deadband beyond model offset
+PASS: reject nonpositive geometry threshold
+PASS: reject nonpositive freshness limit
+PASS: reject negative skew limit
+PASS: reject skew larger than freshness limit
+
+Known circle fixtures: 27
+Maximum center reference error (mm): 3.35162e-14
+Maximum radius reference error (mm): 2.84217e-14
+False-centered classifications in fixtures: 0
+67 passed, 0 failed
+
