@@ -1,0 +1,5 @@
+sequence,cycle_timestamp_ms,position_channel,position_unit,position_timestamp_ms,position_quality,position_value,load_channel,load_unit,load_timestamp_ms,load_quality,load_value,centering_channel,centering_unit,centering_timestamp_ms,centering_quality,centering_value,pid_channel,pid_unit,pid_timestamp_ms,pid_quality,pid_value,robot_state,state_transition,fault_code,dropped_samples_total
+1,1000,upper_position,mm,1000,VALID,20.000000,lower_load,N,1000,VALID,200.000000,centering,mm,1000,VALID,-1.000000,translation_pid,pwm,1000,VALID,10.000000,IDLE,1,,0
+2,1100,upper_position,mm,1100,VALID,21.000000,lower_load,N,1100,VALID,202.000000,centering,mm,1100,VALID,-1.000000,translation_pid,pwm,1100,VALID,11.000000,CLIMBING,1,,0
+3,1200,upper_position,mm,1200,VALID,22.000000,lower_load,N,1200,VALID,204.000000,centering,mm,,UNAVAILABLE,,translation_pid,pwm,1200,VALID,12.000000,CLIMBING,0,,1
+4,1300,upper_position,mm,1300,VALID,23.000000,lower_load,N,1300,VALID,206.000000,centering,mm,1300,VALID,-1.000000,translation_pid,pwm,1300,VALID,13.000000,FAULT,1,SIMULATED_SENSOR_FAULT,1

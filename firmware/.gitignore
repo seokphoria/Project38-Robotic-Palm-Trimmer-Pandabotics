@@ -1,0 +1,7 @@
+# Build outputs / local exports
+.pio/
+build/
+*.csv
+!examples/sample_run.csv
+.vscode/.browse.c_cpp.db*
+.vscode/
