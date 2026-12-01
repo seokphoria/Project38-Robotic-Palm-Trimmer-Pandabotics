@@ -1,0 +1,38 @@
+$ g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror descent.cpp test_descent.cpp -o descent_tests
+
+
+$ ./descent_tests
+PASS: startup requests hold
+PASS: valid descent sends bounded positive speed
+PASS: maximum permitted speed is accepted
+PASS: stop synchronously requests hold and does not restart
+PASS: repeated stop is allowed
+PASS: duplicate request does not resend start
+PASS: permitted speed change reaches backend
+PASS: reject descent: communication loss
+PASS: stop ongoing descent: communication loss
+PASS: reject descent: insufficient contact
+PASS: stop ongoing descent: insufficient contact
+PASS: reject descent: invalid sensors
+PASS: stop ongoing descent: invalid sensors
+PASS: reject descent: lower travel boundary
+PASS: stop ongoing descent: lower travel boundary
+PASS: reject descent: active fault
+PASS: stop ongoing descent: active fault
+PASS: reject descent: emergency stop
+PASS: stop ongoing descent: emergency stop
+PASS: reject invalid speed case 1
+PASS: reject invalid speed case 2
+PASS: reject invalid speed case 3
+PASS: reject invalid speed case 4
+PASS: reject invalid speed case 5
+PASS: reject invalid speed configuration case 1
+PASS: reject invalid speed configuration case 2
+PASS: reject invalid speed configuration case 3
+PASS: reject invalid speed configuration case 4
+PASS: idle not-ready snapshot cannot start descent
+PASS: emergency stop takes priority over other failures
+PASS: unsafe duplicate descent request stops current travel
+
+31 passed, 0 failed
+
