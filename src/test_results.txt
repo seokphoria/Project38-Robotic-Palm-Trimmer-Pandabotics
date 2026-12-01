@@ -1,0 +1,58 @@
+$ g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror ascent.cpp demo.cpp -o ascent_demo
+
+
+$ ./ascent_demo
+Backend: travel disabled; support retained (simulated)
+
+Operator requests ascent
+Backend: upward travel enabled
+State: ASCENDING; reason: none
+
+Operator requests stop
+Backend: travel disabled; support retained (simulated)
+State: HOLD; reason: none
+
+Restart, then simulate communication loss
+Backend: upward travel enabled
+Backend: travel disabled; support retained (simulated)
+State: FAULT; reason: communication unavailable
+
+Communication restored: no automatic restart
+State: FAULT; reason: communication unavailable
+
+Explicit reset, then fresh ascent request
+Backend: travel disabled; support retained (simulated)
+State: HOLD; reason: none
+Backend: upward travel enabled
+State: ASCENDING; reason: none
+Backend: travel disabled; support retained (simulated)
+State: HOLD; reason: none
+
+
+$ g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror ascent.cpp test_ascent.cpp -o ascent_tests
+
+
+$ ./ascent_tests
+PASS: startup commands hold
+PASS: valid start commands ascent
+PASS: stop commands hold synchronously and does not restart
+PASS: repeated stop is allowed
+PASS: repeated valid ascent request does not duplicate start
+PASS: reject start: communication loss
+PASS: stop active ascent: communication loss
+PASS: reject start: insufficient support
+PASS: stop active ascent: insufficient support
+PASS: reject start: invalid sensors
+PASS: stop active ascent: invalid sensors
+PASS: reject start: travel boundary
+PASS: stop active ascent: travel boundary
+PASS: reject start: active fault
+PASS: stop active ascent: active fault
+PASS: reject start: emergency stop
+PASS: stop active ascent: emergency stop
+PASS: unsafe duplicate start also stops current motion
+PASS: idle not-ready input does not move or latch ordinary startup failure
+PASS: emergency stop takes priority over other failures
+
+20 passed, 0 failed
+
