@@ -1,0 +1,54 @@
+$ g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror contact.cpp test_contact.cpp -o contact_tests
+
+
+$ ./contact_tests
+PASS: calibrated value and metadata preserved
+PASS: boundary input -0.100000
+PASS: boundary input 0.000000
+PASS: boundary input 19.900000
+PASS: boundary input 20.000000
+PASS: boundary input 20.100000
+PASS: boundary input 50.000000
+PASS: boundary input 79.900000
+PASS: boundary input 80.000000
+PASS: boundary input 80.100000
+PASS: boundary input 100.000000
+PASS: boundary input 100.100000
+PASS: missing reading is not zero
+PASS: invalid quality rejected
+PASS: uncalibrated input rejected
+PASS: NaN rejected
+PASS: positive infinity rejected
+PASS: negative infinity rejected
+PASS: wrong channel rejected
+PASS: wrong unit rejected
+PASS: negative timestamp rejected
+PASS: future timestamp rejected
+PASS: negative evaluation time rejected
+PASS: exact freshness limit accepted
+PASS: stale reading rejected one millisecond beyond limit
+PASS: large monotonic time does not overflow age calculation
+PASS: pressure channel evaluated without force conversion
+PASS: independent channels do not overwrite each other
+PASS: valid zero measurement remains distinct from missing data
+PASS: new valid reading updates stateless result without clearing upstream faults
+PASS: reject empty channel
+PASS: reject unknown unit
+PASS: reject reversed sensor range
+PASS: reject zero sensor span
+PASS: reject reversed operating limits
+PASS: reject zero operating span
+PASS: reject operating minimum below sensor range
+PASS: reject operating maximum above sensor range
+PASS: reject zero freshness limit
+PASS: reject negative freshness limit
+PASS: reject non-finite sensor minimum
+PASS: reject non-finite sensor maximum
+PASS: reject non-finite operating minimum
+PASS: reject non-finite operating maximum
+
+Boundary cases: 11; incorrect decisions: 0
+Calibrated-input preservation error (N): 0
+Freshness test: accepted at age 100 ms; stale at 101 ms
+44 passed, 0 failed
+
