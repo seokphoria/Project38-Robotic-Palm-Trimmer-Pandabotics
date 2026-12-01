@@ -1,9 +1,0 @@
-Verification performed for this bundle
-
-PASS: CMake/CTest SCRUM_10_calibration (desktop compiler).
-PASS: CMake/CTest SCRUM_13_logging (desktop compiler).
-PASS: 7 PlatformIO-style test functions compiled and executed on a desktop using a minimal assertion shim in place of the Unity library (3 SCRUM-10, 4 SCRUM-13).
-PASS: Native simulated main built with g++ and generated three CSV rows; verified fault and missing-value serialization with Python csv.
-
-NOT VERIFIED: Actual PlatformIO CLI test execution. PlatformIO cannot be downloaded in the build sandbox because external package network access is disabled. Run `pio test -e native` locally from the firmware folder with PlatformIO installed to verify the platform-specific test runner.
-NOT VERIFIED: Embedded board build, upload, physical sensor/actuator behavior, SD logging or electrical safety. No board is selected.
