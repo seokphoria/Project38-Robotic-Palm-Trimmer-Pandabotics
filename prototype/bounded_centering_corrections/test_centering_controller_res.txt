@@ -1,0 +1,57 @@
+$ g++ -std=c++17 -Wall -Wextra -Wpedantic -Werror centering_controller.cpp test_centering_controller.cpp -o centering_correction_tests
+
+
+$ ./centering_correction_tests
+PASS: valid offset requests correction toward trunk
+PASS: vector speed and slew limits enforced
+PASS: exact deadband suppresses correction
+PASS: inside deadband immediately clears previous velocity
+PASS: just outside deadband requests correction
+PASS: clip predicted travel near (49.990000,0.000000)
+PASS: clip predicted travel near (-49.990000,0.000000)
+PASS: clip predicted travel near (0.000000,49.990000)
+PASS: clip predicted travel near (0.000000,-49.990000)
+PASS: outward command at travel boundary becomes zero
+PASS: inward command at travel boundary remains allowed
+PASS: direction reversal respects normal slew bound
+PASS: missing estimate
+PASS: missing position
+PASS: invalid estimate flag
+PASS: invalid position flag
+PASS: NaN estimate
+PASS: infinite position
+PASS: support loss stops immediately
+PASS: motion interlock blocks output
+PASS: position outside travel envelope
+PASS: stale input
+PASS: future timestamp
+PASS: negative timestamp
+PASS: reject invalid dt 0.000000
+PASS: reject invalid dt -0.100000
+PASS: reject invalid dt 0.101000
+PASS: reject invalid dt nan
+PASS: reject invalid dt inf
+PASS: negative evaluation time rejected
+PASS: exact freshness boundary accepted
+PASS: stationary plant causes a retained no-response fault
+PASS: simulated planar plant reaches deadband within 15 seconds
+PASS: reject nonpositive gain
+PASS: reject nonfinite gain
+PASS: reject negative deadband
+PASS: reject zero maximum speed
+PASS: reject zero slew rate
+PASS: reject reversed travel bounds
+PASS: reject nonfinite travel bounds
+PASS: reject invalid dt limit
+PASS: reject invalid sample-age limit
+PASS: reject invalid response timeout
+PASS: reject invalid progress threshold
+PASS: reject impossible monitor speed
+
+Ideal simulation settling time (s): 6.52
+Final error (mm): 0.499738
+Peak command speed (mm/s): 5
+Peak normal command slew (mm/s^2): 10
+No-response detection after first command (simulated s): 1
+45 passed, 0 failed
+
